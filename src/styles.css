@@ -72,42 +72,53 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-brand: var(--brand);
+  --color-positive: var(--positive);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  --background: oklch(0.975 0.02 75);
+  --foreground: oklch(0.22 0.04 50);
+  --card: oklch(0.995 0.008 75);
+  --card-foreground: oklch(0.22 0.04 50);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --primary: oklch(0.68 0.19 45);
+  --primary-foreground: oklch(0.22 0.04 50);
+  --secondary: oklch(0.92 0.06 70);
+  --secondary-foreground: oklch(0.22 0.04 50);
+  --muted: oklch(0.95 0.03 75);
+  --muted-foreground: oklch(0.44 0.05 50);
+  --accent: oklch(0.92 0.06 70);
+  --accent-foreground: oklch(0.22 0.04 50);
+  --destructive: oklch(0.52 0.21 27);
+  --destructive-foreground: oklch(0.985 0.01 75);
+  --border: oklch(0.88 0.04 70);
+  --input: oklch(0.8 0.05 65);
+  --ring: oklch(0.68 0.19 45);
+  /* Deck palette: dark brown panels, rust text accents, a green for money coming in. */
+  --ink: oklch(0.22 0.04 50);
+  --ink-foreground: oklch(0.975 0.02 75);
+  --brand: oklch(0.52 0.16 45);
+  --positive: oklch(0.48 0.12 150);
+  --chart-1: oklch(0.48 0.12 150);
+  --chart-2: oklch(0.68 0.19 45);
+  --chart-3: oklch(0.22 0.04 50);
+  --chart-4: oklch(0.8 0.12 70);
+  --chart-5: oklch(0.52 0.16 45);
+  --sidebar: oklch(0.975 0.02 75);
+  --sidebar-foreground: oklch(0.22 0.04 50);
+  --sidebar-primary: oklch(0.68 0.19 45);
+  --sidebar-primary-foreground: oklch(0.22 0.04 50);
+  --sidebar-accent: oklch(0.92 0.06 70);
+  --sidebar-accent-foreground: oklch(0.22 0.04 50);
+  --sidebar-border: oklch(0.88 0.04 70);
+  --sidebar-ring: oklch(0.68 0.19 45);
 }
 
 .dark {
@@ -154,5 +165,44 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Small uppercase label used above headings, as in the deck. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Short orange rule under headings, as in the deck. */
+@utility rule-bar {
+  height: 0.3rem;
+  width: 4rem;
+  background-color: var(--primary);
+}
+
+/* Map shapes drawn by Leaflet take their colours from the palette. */
+.map-area {
+  stroke: var(--ink);
+  fill: var(--primary);
+  fill-opacity: 0.08;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.map-competitor {
+  stroke: var(--ink);
+  fill: var(--primary);
+  fill-opacity: 0.9;
+  stroke-width: 1.5;
 }

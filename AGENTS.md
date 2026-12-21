@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Scheme rules, EMI and scoring live as pure functions in `src/lib/funding.ts` and `src/lib/opportunity.ts`, tested in `src/test/`: pages only display them, so the numbers stay checkable.
+- Finance records are read and written from the browser through the Cloud client under row-level security; dashboard sums come from the `transaction_monthly_totals` view, not from summing loaded rows.
+- Leaflet loads only through `React.lazy` behind `ClientOnly`: it needs `window` and breaks server rendering otherwise.
